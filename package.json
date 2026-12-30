@@ -1,0 +1,74 @@
+{
+  "name": "mac-research-workbench",
+  "productName": "科研任务工作台",
+  "version": "0.1.0",
+  "description": "macOS 本地科研任务工作台与硬件/电池状态掌控中心 (Mac Research Task Workbench & System/Battery Control Center)",
+  "main": "dist-electron/main.cjs",
+  "author": "k1ssloo",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "build:electron": "node scripts/build-electron.mjs",
+    "build:renderer": "vite build",
+    "build": "npm run build:renderer && npm run build:electron",
+    "dev": "npm run build:electron && concurrently -k \"vite --port 5173\" \"wait-on http://127.0.0.1:5173 && ELECTRON_RENDERER_URL=http://127.0.0.1:5173 electron .\"",
+    "start": "npm run build && electron .",
+    "smoke": "npm run build && WORKBENCH_SMOKE_TEST=1 electron .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "generate:icons": "node scripts/generate-icon.mjs",
+    "package:mac": "npm run build && electron-builder --mac zip dir --arm64 --publish never"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "recharts": "^2.15.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "concurrently": "^9.1.2",
+    "electron": "^34.3.0",
+    "electron-builder": "^25.1.8",
+    "esbuild": "^0.24.2",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7",
+    "vitest": "^2.1.8",
+    "wait-on": "^8.0.2"
+  },
+  "build": {
+    "appId": "com.k1ssloo.mac-research-workbench",
+    "productName": "科研任务工作台",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist-electron/**/*",
+      "dist-renderer/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "icon": "assets/icon.png",
+      "category": "public.app-category.productivity",
+      "target": [
+        {
+          "target": "zip",
+          "arch": ["arm64"]
+        },
+        {
+          "target": "dir",
+          "arch": ["arm64"]
+        }
+      ],
+      "identity": null
+    }
+  }
+}
